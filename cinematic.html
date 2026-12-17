@@ -90,8 +90,18 @@
       <div id="eyes">
         <div class="eye">
           <div class="interlude">
-            <div class="count"></div>
-            <div class="notice"></div>
+            <div class="notice">Preparing the film…</div>
+            <div class="timer">
+              Film starts in
+              <div class="count" role="timer" aria-label="Seconds until the film starts"></div>
+            </div>
+            <button type="button" data-action="start" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 4 19 12 6 20Z" fill="currentColor" />
+              </svg>
+              Start Film Now
+            </button>
+            <div class="aim-hint"></div>
           </div>
           <p class="disclaimer"></p>
           <div class="finale"><strong>NEUROQUEST</strong><em>The Power of Analogy</em></div>

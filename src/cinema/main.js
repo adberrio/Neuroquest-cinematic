@@ -17,7 +17,8 @@ second.setAttribute('aria-hidden', 'true');
 for (const item of second.querySelectorAll('button')) item.tabIndex = -1;
 eyes.append(second);
 const query = (name) => [...eyes.querySelectorAll(name)];
-const notices = query('.notice'),
+const startButtons = query('[data-action=start]'),
+  aimHints = query('.aim-hint'),
   counts = query('.count'),
   subtitles = query('.subtitle'),
   hints = query('.hint');
@@ -88,8 +89,9 @@ class Session {
     this.drag = null;
     this.started = false;
     this.paused = false;
-    this.wait = split ? 5 : 0;
-    this.blocked = false;
+    this.wait = split ? 45 : 0;
+    this.counting = false;
+    this.startRequested = false;
     this.forward = new Vector3();
     this.keys = new Set();
     this.last = 0;
@@ -130,7 +132,6 @@ class Session {
     setText(hints, '');
     setText(subtitles, '');
     setText(counts, '');
-    setText(notices, 'Preparing the film…');
     this.pauseIcon();
     // These APIs require activation from the original click. Do not await
     // downloads, fullscreen, or one another before initiating all three.
@@ -163,7 +164,6 @@ class Session {
     const granted = await consent;
     if (active !== this) return;
     if (granted) this.head.start();
-    this.permitted = granted;
     this.wake();
     await build;
     if (active !== this) return;
@@ -187,7 +187,20 @@ class Session {
     await renderer.compileAsync(this.rig.scene, this.rig.camera);
     if (active !== this) return;
     this.rig.render(performance.now());
-    // The viewer gets the full five seconds even on a cold, slow network.
+    // A cold GPU can still be uploading textures after render() returns.
+    // Poll without blocking the main thread before exposing either VR start path.
+    if (this.split) {
+      const gl = renderer.getContext();
+      const ready = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      if (ready) {
+        gl.flush();
+        while (gl.clientWaitSync(ready, 0, 0) === gl.TIMEOUT_EXPIRED) {
+          await new Promise(requestAnimationFrame);
+          if (active !== this) return;
+        }
+        gl.deleteSync(ready);
+      }
+    }
     this.beginWait = performance.now();
   }
   resize() {
@@ -203,12 +216,13 @@ class Session {
   hold() {
     this.last = 0;
     if (this.held) {
+      if (this.counting) this.countdown(false);
       this.clock.pause();
       this.keys.clear();
       this.drag = null;
       return;
     }
-    if (!this.started && this.beginWait) this.beginWait = performance.now();
+    if (!this.started && this.beginWait != null) this.beginWait = performance.now();
     if (this.started && !this.paused) this.clock.play();
     this.wake();
   }
@@ -274,6 +288,7 @@ class Session {
     on(eyes, 'focusin', () => this.showControls());
   }
   showControls() {
+    if (!this.started) return;
     // Showing a touch control must not wait on the next GPU frame.
     this.manualUntil = performance.now() + (this.split ? 5500 : 3000);
     theater.classList.add('manual');
@@ -294,6 +309,11 @@ class Session {
       this.close();
       return;
     }
+    if (action === 'start') {
+      // Collapse simultaneous taps into the next film frame, just like gaze.
+      if (this.counting && !this.held) this.startRequested = true;
+      return;
+    }
     if (!this.started) return;
     if (action === 'pause') this.paused = !this.paused;
     if (action === 'center') this.head.recenter();
@@ -308,19 +328,61 @@ class Session {
     if (!gaze) this.showControls();
     if (!gaze && document.activeElement?.matches('button')) view.focus({ preventScroll: true });
   }
-  waitFrame(now) {
-    if (!this.beginWait || this.held) return;
-    const left = Math.ceil(this.wait - Math.max(0, now - this.beginWait) / 1000);
-    if (left > 0) {
-      setText(counts, String(left));
-      setText(
-        notices,
-        this.permitted && (this.head.active || left >= 3)
-          ? 'Place your phone in the headset.\nLook down for controls.'
-          : 'Drag to look around.\nTap for controls.',
-      );
-      return;
+  countdown(visible) {
+    this.counting = visible;
+    this.startRequested = false;
+    this.armed = false;
+    this.row.dwell.reset();
+    theater.classList.toggle('counting', visible);
+    theater.classList.remove('aiming', 'on-target');
+    eyes.style.removeProperty('--aim');
+    eyes.style.removeProperty('--dwell');
+    for (const button of startButtons) button.disabled = !visible;
+  }
+  aimStart(now) {
+    if (!this.head.active) {
+      setText(aimHints, 'Place your phone in the headset.');
+      return false;
     }
+    // A headset can be handed over facing down. Require a level view first.
+    // Follow pitch at any heading so the touch targets stay still in both eyes.
+    const dir = this.forward.set(0, 0, -1).applyQuaternion(this.head.goal);
+    const pitch = Math.atan2(-dir.y, Math.hypot(dir.x, dir.z));
+    if (!this.armed) {
+      if (Math.abs(pitch) >= 7 * rad) {
+        setText(aimHints, 'Look straight ahead to aim.');
+        return false;
+      }
+      this.armed = true;
+      theater.classList.add('aiming');
+    }
+    const y = 0.5 + Math.tan(pitch) / (2 * Math.tan(this.rig.camera.fov * rad * 0.5));
+    const pixel = y * eyes.clientHeight;
+    const target = startButtons[0].getBoundingClientRect();
+    const hit = pixel >= target.top && pixel <= target.bottom;
+    const { progress, fire } = this.row.dwell.sample(hit ? 'start' : '', now);
+    theater.classList.toggle('on-target', hit);
+    if (hit) {
+      setText(aimHints, 'Hold still to start.');
+      eyes.style.setProperty('--dwell', progress);
+    } else {
+      setText(
+        aimHints,
+        pixel > target.bottom ? 'Look up slightly.' : 'Look down slightly and hold.',
+      );
+      eyes.style.setProperty('--aim', 100 * y + '%');
+    }
+    return fire;
+  }
+  waitFrame(now) {
+    if (this.beginWait == null || this.held) return;
+    const left = Math.ceil(this.wait - Math.max(0, now - this.beginWait) / 1000);
+    if (left > 0 && !this.startRequested) {
+      if (!this.counting) this.countdown(true);
+      setText(counts, String(left));
+      if (!this.aimStart(now)) return;
+    }
+    if (this.counting) this.countdown(false);
     if (this.split) this.head.recenter();
     this.started = true;
     this.clock.play();
@@ -424,6 +486,7 @@ class Session {
   close() {
     if (active !== this) return;
     active = null;
+    if (this.counting) this.countdown(false);
     this.events.abort();
     cancelAnimationFrame(this.handle);
     this.clock.dispose();

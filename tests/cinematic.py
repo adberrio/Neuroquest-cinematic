@@ -77,8 +77,10 @@ class Viewer:
           }});
           window.counts=[];
           document.addEventListener('DOMContentLoaded',()=>{
-             new MutationObserver(()=>{const v=document.querySelector('.count').textContent;
-               if(v)counts.push(Number(v));}).observe(document.querySelector('.count'),{childList:true});
+             const timers=[...document.querySelectorAll('.count')];
+             new MutationObserver(()=>{
+               if(timers[0].textContent) counts.push(timers.map(el=>Number(el.textContent)));
+             }).observe(timers[0],{childList:true});
           });"""
         )
         p.goto(base + "cinematic.html")
@@ -87,22 +89,64 @@ class Viewer:
           const T=await import('./vendor/three.module.js');
           const story=await import('./src/cinema/story.js');
           Object.assign(window,{film:currentFilm,T,story});
+          // Observe actual Web Audio scheduling, ignoring the silent unlock buffer.
+          window.starts=[];
+          const start=AudioBufferSourceNode.prototype.start;
+          AudioBufferSourceNode.prototype.start=function(...args){
+            if(this.buffer?.duration>119) starts.push([args[0],args[1],performance.now()-film().beginWait]);
+            return start.apply(this,args);
+          };
           await document.fonts.ready;
         }""")
         self.base = base
 
     def click(self, split):
+        self.page.evaluate("()=>{counts.length=0;starts.length=0;permissionsAsked=0}")
         self.page.click("#begin" if split else "#preview")
 
-    def ready(self, split):
+    def countdown(self):
+        p = self.page
+        buttons = p.locator('[data-action="start"]')
+        buttons.first.wait_for(state="visible", timeout=65000)
+        assert buttons.all_inner_texts() == ["Start Film Now"] * 2
+        assert buttons.evaluate_all("""els=>els.every(el=>{
+          const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+          return !el.disabled&&r.height>=44&&document.elementFromPoint(x,y)?.closest('button')===el;
+        })""")
+        assert p.evaluate("""()=>{const c=film().clock;
+          return !film().started&&!c.running&&c.time()===0&&!c.nodes.length&&c.stems.size===2
+             &&counts[0].join()==='45,45'&&[...document.querySelectorAll('.count')].every(el=>el.offsetWidth>0);
+        }""")
+        return buttons
+
+    def ready(self, split, early=False):
         p = self.page
         p.wait_for_function(
-            "film()?.started||!document.querySelector('#problem').hidden", timeout=50000
+            "film()?.started||!document.querySelector('#problem').hidden",
+            timeout=5000 if early else 110000 if split else 50000,
         )
         assert p.evaluate("!!film()?.started"), self.errors
         assert p.evaluate("permissionsAsked") == int(split)
-        if split:
-            assert p.evaluate("counts") == [5, 4, 3, 2, 1], p.evaluate("counts")
+        assert p.locator('[data-action="start"]:visible').count() == 0
+        counts = p.evaluate("counts")
+        if not split:
+            assert not counts and p.evaluate("film().wait===0")
+            return
+        starts = p.evaluate("starts")
+        anchor = p.evaluate("film().clock.anchor")
+        assert len(starts) == 2 and all(s[:2] == [anchor, 0] for s in starts), starts
+        assert p.evaluate(
+            "film().clock.running&&film().clock.offset===0&&film().clock.nodes.length===2"
+        )
+        if early:
+            assert counts[-1][0] > 1 and all(a == b for a, b in counts), counts
+            assert starts[0][2] < 45000
+        else:
+            assert counts == [[i, i] for i in range(45, 0, -1)], counts
+            assert 45000 <= starts[0][2] < 46500, starts
+            report(
+                "PASS matching stereo countdown and synchronized automatic start", starts[0][2], "ms"
+            )
 
     def close(self):
         self.page.close()
@@ -346,7 +390,14 @@ def fallback(browser, base):
     p = v.page
     p.tap("#subtitles")
     v.click(True)
-    v.ready(True)
+    buttons = v.countdown()
+    # A second finger on the other eye must not restart the new showing.
+    buttons.last.evaluate("""el=>el.addEventListener('click',()=>{
+        document.querySelector('[data-action=start]').click();
+    },{once:true})""")
+    buttons.last.tap()
+    v.ready(True, early=True)
+    report("PASS early touch start and simultaneous taps produce one pair of audio sources")
     assert not p.evaluate("!!film().head.active")
     stereo(p)
     p.evaluate("film().clock.pause()")
@@ -400,9 +451,10 @@ def fallback(browser, base):
     report("PASS denied sensor permission, landscape gate, panoramic fallback, both control strips")
 
 
-def sensor(v):
+def begin_with_motion(v, pitch=0):
     p = v.page
-    p.evaluate("""()=>{
+    p.evaluate(
+        """pitch=>{
       window.sendPose=(yaw,pitch=0)=>{
         // Invert the phone-space rotations. Send only browser sensor events,
         // without ever writing a camera, gaze target or command.
@@ -418,12 +470,118 @@ def sensor(v):
          const v=tile.getWorldPosition(new T.Vector3()).normalize();
          sendPose(Math.atan2(v.x,-v.z)*180/Math.PI,Math.asin(v.y)*180/Math.PI);
       };
-    }""")
+      // Send live samples through launch, including while the browser prepares WebGL.
+      const stream=setInterval(()=>{
+        sendPose(0,pitch);
+        if(film()?.head.active) clearInterval(stream);
+      },32);
+    }""",
+        pitch,
+    )
     v.click(True)
-    p.wait_for_function("film()?.head.timeout!==undefined")
-    p.evaluate("sendPose(0)")
+    p.wait_for_function("film()?.head.active", timeout=10000)
+
+
+def countdown(browser, base):
+    v = Viewer(browser, base, phone=True, permission="granted")
+    p = v.page
+    # Keep the real decoder pending while attempting a premature start.
+    p.evaluate("""()=>{
+      const decode=AudioContext.prototype.decodeAudioData;
+      const gate=new Promise(resolve=>window.releaseAudio=resolve);
+      AudioContext.prototype.decodeAudioData=async function(...args){
+        const data=await decode.apply(this,args);
+        window.decoding=true;
+        await gate;
+        return data;
+      };
+    }""")
+    begin_with_motion(v)
+
+    def blocked():
+        assert p.evaluate("""()=>{
+          const buttons=[...document.querySelectorAll('[data-action=start]')];
+          // Bypass native disabled handling to check the session guard as well.
+          buttons[0].dispatchEvent(new MouseEvent('click',{bubbles:true}));
+          const s=film();
+          return buttons.every(el=>el.disabled&&!el.offsetWidth)&&!s.started&&!s.startRequested
+            &&!s.clock.running&&s.clock.time()===0&&!starts.length;
+        }""")
+
+    p.wait_for_function("window.decoding&&film().micro.myelin&&film().gallery.intro")
+    blocked()
+    assert p.evaluate("counts.length===0")
+    p.evaluate("releaseAudio()")
+    v.countdown()
+    if browser.browser_type.name == "firefox":
+        p.evaluate("async()=>{if(document.fullscreenElement)await document.exitFullscreen()}")
+    p.wait_for_function("counts.at(-1)[0]<45")
+    p.set_viewport_size({"width": 390, "height": 844})
+    p.wait_for_function("film().portrait")
+    blocked()
+    p.evaluate("counts.length=0")
+    p.set_viewport_size({"width": 844, "height": 390})
+    v.countdown()
+    p.wait_for_function("counts.at(-1)[0]<45")
+    p.evaluate("""()=>{
+      Object.defineProperty(document,'hidden',{value:true,configurable:true});
+      document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    blocked()
+    p.evaluate("""()=>{
+      counts.length=0;
+      delete document.hidden;
+      document.dispatchEvent(new Event('visibilitychange'));
+      sendPose(35);
+    }""")
+    v.countdown()
+    assert p.evaluate("Math.abs(film().head.goal.y)>.2")
+    report("PASS preparation gate, portrait and hidden holds. Waiting for automatic start.")
     v.ready(True)
-    assert p.evaluate("!!film().head.active")
+    assert p.evaluate("film().head.goal.angleTo(new T.Quaternion())<.001")
+    p.keyboard.press("Escape")
+    v.close()
+
+
+def sensor(v):
+    p = v.page
+    # The next visitor must not inherit a partially completed selection.
+    begin_with_motion(v)
+    v.countdown()
+    p.wait_for_selector("#theater.aiming")
+    p.evaluate("sendPose(0,-13)")
+    p.wait_for_selector("#theater.on-target")
+    p.locator(".cancel").first.tap()
+    p.wait_for_function("!film()&&!document.fullscreenElement")
+    assert p.evaluate("!starts.length")
+
+    begin_with_motion(v, -13)
+    v.countdown()
+    # Putting a tilted phone into the viewer must not count as a deliberate dwell.
+    p.wait_for_function("performance.now()-film().beginWait>1750")
+    assert p.evaluate("!film().started&&!film().clock.running&&!starts.length")
+    p.evaluate("sendPose(0)")
+    p.wait_for_selector("#theater.aiming")
+    p.evaluate("sendPose(0,-13)")
+    p.wait_for_function(
+        "parseFloat(document.querySelector('#eyes').style.getPropertyValue('--dwell'))>.2"
+    )
+    p.evaluate("sendPose(0)")
+    p.wait_for_function("!film().row.dwell.id")
+    assert p.evaluate("!film().started&&!starts.length")
+    p.evaluate("sendPose(32,-13)")
+    p.wait_for_selector("#theater.on-target")
+    since = p.evaluate("film().row.dwell.since-film().beginWait")
+    v.ready(True, early=True)
+    assert p.evaluate("starts[0][2]") - since >= 1550
+    assert p.evaluate("Math.abs(film().head.goal.y)<.001")
+    p.evaluate("""()=>{
+      const send=sendPose;
+      window.sendPose=(yaw,pitch)=>send(yaw+32,pitch);
+      sendPose(0);
+    }""")
+    p.wait_for_function("film().rig.camera.quaternion.angleTo(new T.Quaternion())<.001")
+    report("PASS visitor change, fitting, interrupted dwell and hands-free early start")
     stereo(p)
     for target in [-55, 0, 55, 175, -174, 0]:
         p.evaluate("yaw=>sendPose(yaw)", target)
@@ -536,7 +694,15 @@ def main():
     parser.add_argument(
         "--check",
         action="append",
-        choices=["controls", "fallback", "sensor", "audio-fallback", "preview-loop", "vr-loop"],
+        choices=[
+            "controls",
+            "countdown",
+            "fallback",
+            "sensor",
+            "audio-fallback",
+            "preview-loop",
+            "vr-loop",
+        ],
     )
     parser.add_argument(
         "--gallery", type=Path, help="Save unedited browser screenshots to this directory"
@@ -547,9 +713,13 @@ def main():
         b = launch(pw, args.engine, args.headed)
         try:
             report(args.engine, b.version)
-            for test in args.check or ([] if args.gallery else ["controls", "fallback", "sensor"]):
+            for test in args.check or (
+                [] if args.gallery else ["controls", "countdown", "fallback", "sensor"]
+            ):
                 if test == "controls":
                     controls(b, base)
+                elif test == "countdown":
+                    countdown(b, base)
                 elif test == "fallback":
                     fallback(b, base)
                 elif test == "audio-fallback":

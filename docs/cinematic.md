@@ -1,6 +1,6 @@
 # The Power of Analogy
 
-This two-minute documentary accompanies Alexander Berrio’s fMRI poster. It runs from [cinematic.html](../cinematic.html) on the §neuroquest-v3-cinematic§ branch. The original [desktop application](../index.html) and [exploratory Cardboard viewer](../cardboard.html) keep their existing routes and behavior.
+This two-minute documentary accompanies Alexander Berrio’s fMRI poster. It runs from [cinematic.html](../cinematic.html) on the `neuroquest-v3-cinematic` branch. The original [desktop application](../index.html) and [exploratory Cardboard viewer](../cardboard.html) keep their existing routes and behavior.
 
 [View all six scenes](cinematic-gallery.md) · [Timed narration](../tools/cinema/script.json) · [Production credits](../LICENSES/cinematic.md)
 
@@ -9,12 +9,16 @@ This two-minute documentary accompanies Alexander Berrio’s fMRI poster. It run
 Use an HTTPS address, a current WebGL 2 browser and a seated, stationary visitor. Allow time to adjust the phone’s volume, screen orientation and headset alignment before the session. Check headphones at a comfortable volume. The narrator and music can be switched independently. Subtitles are optional. If narration was requested but an audio output or decoder is unavailable, the player enables subtitles automatically. Muting the narrator by choice leaves the subtitle switch under the visitor’s control.
 
 1. Choose **Begin VR experience** and grant motion access. Turn the phone to landscape if needed. Where supported, the player requests fullscreen, orientation lock and screen wake lock.
-2. After preparation, the five-second countdown gives the visitor time to place the phone into the viewer. The film starts and returns to the menu automatically. The visitor never answers a question.
-3. The experiment is on the left, the brain is ahead and the two illustrative signals are on the right. In the microscopic scenes, look up, down and behind. There is no forced turn or camera flight.
-4. To use a command, look about 40° down and hold the reticle on an icon for 1.55 seconds. Move away before choosing again. **Recenter** changes the forward heading while preserving physical up. Looking straight down clears the controls.
-5. Without sensor readings, drag on the phone to look around and tap to reveal controls. A viewer with no touch access needs working sensors for hands-free navigation.
+2. Wait for **Preparing the film…** to clear. Once the images, 3D scenes and selected audio are prepared, both eyes show a **45-second countdown**. Fit the headset and face the intended forward direction. The film starts automatically at zero.
+3. To start early, tap **Start Film Now** in either eye. For hands-free selection with motion tracking, look straight ahead until the dot appears. Tilt your head down slightly to move it onto the button. Hold for **1.55 seconds** while the bar fills. Look away to cancel. Starting with the phone already tilted down won't select the button.
+4. Either way, the player recenters the forward heading and starts the film and enabled audio together at **00:00**. The two-minute film returns to the menu automatically for the next visitor. The visitor never answers a question.
+5. The experiment is on the left, the brain is ahead and the two illustrative signals are on the right. In the microscopic scenes, look up, down and behind. There is no forced turn or camera flight.
+6. During playback, look about 40° down and hold the reticle on an icon for 1.55 seconds. Move away before choosing again. **Recenter** changes the forward heading while preserving physical up. Looking straight down clears the controls.
+7. Without sensor readings, drag on the phone to look around and tap to reveal controls. A viewer with no touch access needs working sensors for hands-free navigation.
 
-**Desktop preview** uses one view of the same scene. Drag or hold the arrow keys to look around. Space or K pauses and resumes, C recenters, R restarts, and Escape exits. Shift and the left or right arrow move five seconds. Switching tabs or turning a phone upright during stereo playback holds the timeline. Returning resumes only if the visitor was playing.
+If the page becomes hidden or the phone turns upright **during the countdown**, the player cancels any pending selection. Returning to a visible landscape view starts a fresh 45 seconds. During playback these interruptions hold the timeline. Returning resumes only if the visitor was playing.
+
+**Desktop preview** starts as soon as preparation finishes and skips the countdown. Drag or hold the arrow keys to look around. Space or K pauses and resumes, C recenters, R restarts, and Escape exits. Shift and the left or right arrow move five seconds.
 
 ## Six scenes
 
@@ -46,7 +50,7 @@ The [selection](https://github.com/adberrio/analogical-reasoning-fmri-replicatio
 
 ## How it runs
 
-§src/cinema/main.js§ owns a single session. Web Audio starts from the launch gesture, decodes two local MP3s and schedules the enabled tracks together. A gain envelope lowers the score by about 5.8 dB during speech. The audio clock drives the entire film. A silent showing uses the monotonic performance clock. A pause saves one offset and stops the scheduled sources. Each resume creates fresh sources with that offset. Exit cancels the frame, removes listeners, stops tracking, releases the wake lock and frees WebGL resources. No network requests leave the static site during playback.
+`src/cinema/main.js` owns a single session. Web Audio starts from the launch gesture, decodes two local MP3s and schedules the enabled tracks together. A gain envelope lowers the score by about 5.8 dB during speech. The audio clock drives the entire film. A silent showing uses the monotonic performance clock. A pause saves one offset and stops the scheduled sources. Each resume creates fresh sources with that offset. Exit cancels the frame, removes listeners, stops tracking, releases the wake lock and frees WebGL resources. No network requests leave the static site during playback.
 
 The V2 renderer, surface decoder, specimen geometry, orientation conversion, dwell recognizer, trial animation, illustrations, fonts and response kernel are reused. The observation anchors sit at −55° and +55° at 3.72 m, with the brain at 0° and 2.77 m. The camera remains stationary. Two off-axis projections share the same world with 62 mm eye separation, 2.75 m focus and a 72° vertical field in split view. Physical Cardboard lenses and phone screens vary. This is a fixed stereo layout without a device-specific optical profile.
 
@@ -56,43 +60,46 @@ The worker grows tapered branching cells, capillary loops, synaptic contact pair
 
 Serve the repository root, or use the static export. Node 22+ runs the deterministic checks. Browser tests require Python 3.11+, Playwright and a browser with WebGL 2 enabled.
 
-§§§sh
+```sh
 node --test tests/*.test.mjs
 sha256sum -c docs/atlas.sha256
 python tools/export_site.py dist
 python -m http.server 4123 --directory dist
-§§§
+```
 
-Open §http://127.0.0.1:4123/cinematic.html§ locally. To check a subpath, serve the parent directory and include the export directory in the base URL. Use HTTPS for a phone. Opening the HTML from a file manager blocks JavaScript modules and sensor access in most browsers.
+Open `http://127.0.0.1:4123/cinematic.html` locally. To check a subpath, serve the parent directory and include the export directory in the base URL. Use HTTPS for a phone. Opening the HTML from a file manager blocks JavaScript modules and sensor access in most browsers.
 
-§§§sh
+```sh
 python tests/cinematic.py
+python tests/cinematic.py --check countdown --check fallback --check sensor
 python tests/cinematic.py --check audio-fallback
 python tests/cinematic.py --check preview-loop --check vr-loop
 python tests/cinematic.py --engine webkit --check controls --check fallback
 python tests/cinematic.py --engine firefox --headed --check controls --check fallback
 python tests/cinematic.py --gallery docs/cinematic
-§§§
+```
 
-The loop tests observe uninterrupted playback, the six transitions, matching subtitles, two answers, the simulation notice, title and automatic return. The control tests include synthetic orientation readings and a denied permission path. The screenshot mode freezes the clock at representative times and turns the camera. The checks used Chromium 156, WebKit 26.5 and Firefox 153 on Linux. Full-length playback and injected sensor data were checked in Chromium. The other two engines also exercised both views, repeat entry, sound options and touch controls. Firefox used a virtual audio output and exited native desktop fullscreen before the simulated portrait resize. The exported build also ran from the nested §/Neuroquest/§ path. These are software-rendered browser tests. Physical sensor latency, headset alignment, field comfort, thermal behavior, sustained 60 fps and real headphone balance still need a device check.
+The countdown check waits the full 45 seconds. It checks both eyes, delayed audio preparation, portrait and hidden-page interruptions, and automatic recentering. The fallback and sensor checks exercise early starts by touch and gaze, including simultaneous taps, an interrupted dwell and a new visitor taking over the headset. All three check that each audio track starts once at offset zero on the same clock.
 
-The export includes §.nojekyll§, the original site and §cinematic.html§. Paths are relative and support GitHub Pages under §/Neuroquest/§. The proposed address is §https://adberrio.github.io/Neuroquest/cinematic.html§ once a deployment containing this entry is intentionally chosen. Pushing this branch alone leaves the current Pages source unchanged.
+The loop tests observe uninterrupted playback, the six transitions, matching subtitles, two answers, the simulation notice, title and automatic return. The control tests include synthetic orientation readings and a denied permission path. The screenshot mode freezes the clock at representative times and turns the camera. The checks used Chromium 156, WebKit 26.5 and Firefox 153 on Linux. Full-length playback and injected sensor data were checked in Chromium. The other two engines also exercised both views, repeat entry, sound options and touch controls. Firefox used a virtual audio output and exited native desktop fullscreen before the simulated portrait resize. The exported build also ran from the nested `/Neuroquest/` path. These are software-rendered browser tests. Physical sensor latency, headset alignment, field comfort, thermal behavior, sustained 60 fps and real headphone balance still need a device check.
+
+The export includes `.nojekyll`, the original site and `cinematic.html`. Paths are relative and support GitHub Pages under `/Neuroquest/`. The proposed address is `https://adberrio.github.io/Neuroquest/cinematic.html` once a deployment containing this entry is intentionally chosen. Pushing this branch alone leaves the current Pages source unchanged.
 
 ## Reproducing the assets
 
 All finished assets are included. Production commands run from the repository root and require separate working storage. Never place the voice model or instrument library in the public directory. The menu still and distant illumination use Blender 4.3 with Cycles.
 
-§§§sh
+```sh
 mkdir -p work
 node tools/cinema/mesh.mjs work/brain.raw
 blender -b --factory-startup --python-exit-code 1 --python tools/cinema/cover.py -- "$PWD/work/brain.raw" "$PWD/work/cover.webp" 1640 192
 node tools/cinema/distance.mjs work
 blender -b --factory-startup --python-exit-code 1 --python tools/cinema/distance.py -- "$PWD/work" 1024 44
-§§§
+```
 
-For audio production, download §kokoro-v1.0.onnx§ and §voices-v1.0.bin§ from [the pinned release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into §work§ as §kokoro.onnx§ and §voices.bin§. The generator checks both SHA-256 digests, renders the investigator’s script in twenty timed passages, and applies pronunciation and level adjustments. The sample downloader verifies the CC0 instrument files against their Git object IDs. Use a clean Python environment and FFmpeg with libmp3lame.
+For audio production, download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from [the pinned release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into `work` as `kokoro.onnx` and `voices.bin`. The generator checks both SHA-256 digests, renders the investigator’s script in twenty timed passages, and applies pronunciation and level adjustments. The sample downloader verifies the CC0 instrument files against their Git object IDs. Use a clean Python environment and FFmpeg with libmp3lame.
 
-§§§sh
+```sh
 cd work
 python -m pip install kokoro-onnx==0.4.9 onnxruntime==1.32.0 numpy==2.3.5 scipy==1.17.0 soundfile==0.14.0 pyloudnorm==0.2.0
 python ../tools/cinema/narrate.py
@@ -100,6 +107,6 @@ python ../tools/cinema/samples.py
 python ../tools/cinema/score.py
 ffmpeg -i narration.wav -ar 24000 -ac 1 -codec:a libmp3lame -b:a 80k voice.mp3
 ffmpeg -i music.wav -codec:a libmp3lame -b:a 112k score.mp3
-§§§
+```
 
-Listen through both stems and inspect the generated images before replacing their counterparts in §assets/cinema§. The site plays the finished files without a production environment or an API key.
+Listen through both stems and inspect the generated images before replacing their counterparts in `assets/cinema`. The site plays the finished files without a production environment or an API key.

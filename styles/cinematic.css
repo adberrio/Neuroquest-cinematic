@@ -515,17 +515,81 @@ h1 em {
 .interlude {
   position: absolute;
   inset: 0;
-  gap: 4cqh;
+}
+#theater:not(.counting) .interlude > :not(.notice),
+.counting .notice {
+  display: none;
+}
+.timer {
+  position: absolute;
+  bottom: 58%;
+  font: 420 clamp(15px, 5cqmin, 30px) / 1.2 var(--serif);
 }
 .count {
-  font: 350 clamp(44px, 16cqmin, 104px) / 1 var(--serif);
+  margin-top: 1.5cqh;
+  font: 350 clamp(44px, 18cqmin, 110px) / 1 var(--serif);
   color: var(--brass);
   font-variant-numeric: tabular-nums;
 }
+#theater .interlude button {
+  position: absolute;
+  top: 66%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  min-height: max(44px, 12cqh);
+  padding: 0 min(1.35em, 6cqw);
+  font: 610 clamp(14px, 4.5cqmin, 27px) / 1.2 var(--sans);
+  background: #eac58e;
+  color: #1b1713;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.interlude button svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+@container (max-width: 210px) {
+  .interlude button svg {
+    display: none;
+  }
+  .counting .cancel {
+    top: 0;
+    right: 0;
+  }
+}
+#theater.on-target .interlude button {
+  background: #f9daab;
+}
+.aiming:not(.on-target) .interlude::after {
+  content: '';
+  position: absolute;
+  top: clamp(47%, var(--aim), 76%);
+  transform: translateY(-50%);
+  width: clamp(8px, 2.4cqmin, 16px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 4px #ffffff24;
+}
+.on-target .interlude button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 12%;
+  background: #78451b;
+  transform-origin: left;
+  transform: scaleX(var(--dwell));
+}
 .notice {
-  max-width: 81%;
   font: 420 clamp(14px, 4.3cqmin, 24px) / 1.5 var(--serif);
-  white-space: pre-line;
+}
+.aim-hint {
+  position: absolute;
+  top: 80%;
+  max-width: 85%;
+  color: #d1c6b5;
+  font: 420 clamp(12px, 3.75cqmin, 23px) / 1.35 var(--sans);
+  text-wrap: balance;
 }
 .cancel {
   position: absolute;
