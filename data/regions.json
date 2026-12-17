@@ -1,0 +1,132 @@
+{
+  "visual": {
+    "name": "Lateral occipital cortex",
+    "role": "Recognizing shapes",
+    "short": "Visual cortex",
+    "location": "Near the back of each hemisphere, where the participant’s pictures are processed.",
+    "landmarks": "Follow the outer surface behind the temporal and parietal lobes.",
+    "atlas": "Desikan–Killiany lateral occipital parcel. A broad visual landmark.",
+    "function": "The shape of the shoe and the outline of the foot provide clues to their identities.",
+    "reasoning": "Whitaker et al. found inferior occipital activity in both picture tasks. Their analogy displays also contained more pictures. Differences in visual demand can affect the comparison.",
+    "connections": "Visual information contributes to recognizing objects along the occipitotemporal system. Compare the course of the inferior longitudinal fasciculus.",
+    "limits": "This landmark differs from the medial occipital effect discussed by Whitaker et al. The simulation does not reconstruct either activation map.",
+    "refs": [
+      "28295877",
+      "28255843"
+    ]
+  },
+  "temporal": {
+    "name": "Lateral temporal cortex",
+    "role": "Recalling associations",
+    "short": "Temporal cortex",
+    "location": "Along the middle and lower lateral surface of both temporal lobes.",
+    "landmarks": "Look below the superior temporal sulcus and above the ventral surface.",
+    "atlas": "Desikan–Killiany middle and inferior temporal gyri.",
+    "function": "Recognizing an object can bring several familiar associations to mind. A shoe may recall a sock, a foot or a place to walk.",
+    "reasoning": "The choice depends on which association fits the first pair. Whitaker et al. found temporal activity during both the analogy and semantic tasks.",
+    "connections": "Temporal systems participate in a wider network for conceptual knowledge and its use, including inferior frontal regions.",
+    "limits": "These broad parcels are visual landmarks for that network. No one parcel stores the relation illustrated here.",
+    "refs": [
+      "28295877",
+      "23107648",
+      "27881854"
+    ]
+  },
+  "ifg": {
+    "name": "Inferior frontal gyrus",
+    "role": "Retrieving relevant meaning",
+    "short": "Inferior frontal gyrus",
+    "location": "On the lower lateral surface of the left frontal lobe.",
+    "landmarks": "Find the folds immediately above the lateral fissure and in front of the precentral gyrus.",
+    "atlas": "Desikan–Killiany pars orbitalis, triangularis and opercularis. The anterior region discussed in the paper is smaller than this full gyrus.",
+    "function": "Controlled retrieval helps bring out a relevant meaning even when another association comes to mind first.",
+    "reasoning": "A sock is associated with a shoe. Recovering “protects” favors the foot. Whitaker et al. linked anterior left inferior frontal recruitment to the development of controlled semantic retrieval across the two tasks.",
+    "connections": "Retrieval draws on distributed temporal and frontal systems. Tractography illustrates anatomical context only.",
+    "limits": "Whitaker et al. did not find a prefrontal advantage for Analogy over Semantic. The partial replication did not repeat their developmental analysis.",
+    "refs": [
+      "28295877",
+      "15238433",
+      "27012301"
+    ]
+  },
+  "ipl": {
+    "name": "Inferior parietal lobule",
+    "role": "Attending to relations",
+    "short": "Inferior parietal",
+    "location": "Posterior to the sensory strip, above the back of the temporal lobe.",
+    "landmarks": "Find the lower parietal surface around the posterior end of the lateral fissure.",
+    "atlas": "Desikan–Killiany inferior parietal and supramarginal parcels on both sides.",
+    "function": "Parietal regions can help direct attention between pairs and represent the relationships being compared.",
+    "reasoning": "Whitaker et al. found stronger parietal responses during analogy trials. The extra pictures and shifts of attention are plausible contributors.",
+    "connections": "Frontal and parietal areas participate in a distributed reasoning network. Compare the superior longitudinal system.",
+    "limits": "The original completion task did not establish a developmental effect for relational integration here. This highlight is distinct from the replication’s medial precuneus label.",
+    "refs": [
+      "28295877",
+      "35297092",
+      "32762521"
+    ]
+  },
+  "rlpfc": {
+    "name": "Rostrolateral prefrontal cortex",
+    "role": "Comparing relations",
+    "short": "Rostrolateral PFC",
+    "location": "Near the front of the left frontal lobe.",
+    "landmarks": "Look for the frontal pole, forward of the middle frontal gyrus.",
+    "atlas": "Desikan–Killiany frontal pole. This small landmark includes medial cortex and only approximates the functional territory.",
+    "function": "Comparing two relations requires looking beyond each pair on its own.",
+    "reasoning": "In the access analogy, she relates the key opening a lock to a password opening an account. A meta-analysis of 27 experiments found consistent recruitment of left rostrolateral prefrontal cortex across analogy tasks.",
+    "connections": "Frontal regions interact with parietal representations and systems involved in retrieving meaning.",
+    "limits": "Much of the integration evidence comes from comparing completed pairs. Its role may differ when completing a missing pair. This was not a significant peak in the partial replication.",
+    "refs": [
+      "27012301",
+      "15238433",
+      "28295877",
+      "32762521"
+    ]
+  },
+  "dlpfc": {
+    "name": "Dorsolateral prefrontal cortex",
+    "role": "Choosing a response",
+    "short": "Dorsolateral PFC",
+    "location": "On the outer right frontal surface, above the inferior frontal gyrus.",
+    "landmarks": "Follow the middle frontal gyrus toward the frontal pole.",
+    "atlas": "Desikan–Killiany rostral and caudal middle frontal gyri. An approximate landmark for right dorsolateral cortex.",
+    "function": "Choosing between alternatives requires holding a relation in mind while considering competing responses.",
+    "reasoning": "In a verbal analogy experiment Bunge et al. reported a right dorsolateral prefrontal profile consistent with response selection. This scene borrows that idea for a picture demonstration.",
+    "connections": "Lateral frontal and parietal systems may work together when the participant compares alternatives.",
+    "limits": "The verbal experiment used a different task. The button press and colored response here are scripted. Neither the picture study nor the replication establishes this timing.",
+    "refs": [
+      "15238433",
+      "35297092",
+      "28295877"
+    ]
+  },
+  "precuneus": {
+    "name": "Precuneus",
+    "short": "Precuneus",
+    "location": "The first replication peak was labeled right precuneus, close to the midline.",
+    "landmarks": "On the medial surface, look between the marginal branch of the cingulate sulcus and the parieto-occipital sulcus.",
+    "atlas": "The anatomical highlight uses the right Desikan–Killiany precuneus. Neuromorphometrics supplied the peak label in MNI space.",
+    "function": "",
+    "reasoning": "The Analogy > Semantic contrast compared reasoning about pairs with choosing a semantic associate. Its five-voxel result cannot distinguish relational comparison from visual or attentional demands.",
+    "connections": "",
+    "limits": "Only the original Mango image shows the corrected result. The full parcel is for orientation and carries no simulated stage response.",
+    "refs": [
+      "28295877"
+    ]
+  },
+  "white": {
+    "name": "Cerebral white matter",
+    "short": "Cerebral white matter",
+    "location": "The other replication peak had a right cerebral white-matter label.",
+    "landmarks": "Interior reveals the white-matter reference beneath the right cortical surface.",
+    "atlas": "The hollow diamond marks a representative location inside right cerebral white matter in the FreeSurfer template. The violet surface shows the structural boundary with the cortex. Neuromorphometrics supplied the study label.",
+    "function": "",
+    "reasoning": "One voxel survived correction at this peak. Its label alone cannot identify a pathway, the direction of transmission or a specific reasoning process.",
+    "connections": "",
+    "limits": "The reference surface encompasses much more tissue than the finding. No animated pathway is assigned to the peak.",
+    "refs": [
+      "28295877"
+    ]
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "32762521": {
+    "authors": "Holyoak KJ, Monti MM.",
+    "year": 2021,
+    "title": "Relational Integration in the Human Brain: A Review and Synthesis.",
+    "journal": "J Cogn Neurosci",
+    "doi": "10.1162/jocn_a_01619",
+    "pmid": "32762521"
+  },
+  "16530430": {
+    "authors": "Desikan RS, Ségonne F, Fischl B et al.",
+    "year": 2006,
+    "title": "An automated labeling system for subdividing the human cerebral cortex on MRI scans into gyral based regions of interest.",
+    "journal": "Neuroimage",
+    "doi": "10.1016/j.neuroimage.2006.01.021",
+    "pmid": "16530430"
+  },
+  "11832223": {
+    "authors": "Fischl B, Salat DH, Busa E et al.",
+    "year": 2002,
+    "title": "Whole brain segmentation: automated labeling of neuroanatomical structures in the human brain.",
+    "journal": "Neuron",
+    "doi": "10.1016/s0896-6273(02)00569-x",
+    "pmid": "11832223"
+  },
+  "33881634": {
+    "authors": "Vavassori L, Sarubbo S, Petit L.",
+    "year": 2021,
+    "title": "Hodology of the superior longitudinal system of the human brain: a historical perspective, the current controversies, and a proposal.",
+    "journal": "Brain Struct Funct",
+    "doi": "10.1007/s00429-021-02265-0",
+    "pmid": "33881634"
+  },
+  "35169827": {
+    "authors": "Bullock DN, Hayday EA, Grier MD et al.",
+    "year": 2022,
+    "title": "A taxonomy of the brain's white matter: twenty-one major tracts for the 21st century.",
+    "journal": "Cereb Cortex",
+    "doi": "10.1093/cercor/bhab500",
+    "pmid": "35169827"
+  },
+  "29758339": {
+    "authors": "Yeh FC, Panesar S, Fernandes D et al.",
+    "year": 2018,
+    "title": "Population-averaged atlas of the macroscale human structural connectome and its network topology.",
+    "journal": "Neuroimage",
+    "doi": "10.1016/j.neuroimage.2018.05.027",
+    "pmid": "29758339"
+  },
+  "28255843": {
+    "authors": "Milner AD.",
+    "year": 2017,
+    "title": "How do the two visual streams interact with each other?",
+    "journal": "Exp Brain Res",
+    "doi": "10.1007/s00221-017-4917-4",
+    "pmid": "28255843"
+  },
+  "23684880": {
+    "authors": "Van Essen DC, Smith SM, Barch DM et al.",
+    "year": 2013,
+    "title": "The WU-Minn Human Connectome Project: an overview.",
+    "journal": "Neuroimage",
+    "doi": "10.1016/j.neuroimage.2013.05.041",
+    "pmid": "23684880"
+  },
+  "29770530": {
+    "authors": "Wu J, Ngo GH, Greve D et al.",
+    "year": 2018,
+    "title": "Accurate nonlinear mapping between MNI volumetric and FreeSurfer surface coordinate systems.",
+    "journal": "Hum Brain Mapp",
+    "doi": "10.1002/hbm.24213",
+    "pmid": "29770530"
+  },
+  "29116093": {
+    "authors": "Maier-Hein KH, Neher PF, Houde JC et al.",
+    "year": 2017,
+    "title": "The challenge of mapping the human connectome based on diffusion tractography.",
+    "journal": "Nat Commun",
+    "doi": "10.1038/s41467-017-01285-x",
+    "pmid": "29116093"
+  },
+  "23107648": {
+    "authors": "Dick AS, Tremblay P.",
+    "year": 2012,
+    "title": "Beyond the arcuate fasciculus: consensus and controversy in the connectional anatomy of language.",
+    "journal": "Brain",
+    "doi": "10.1093/brain/aws222",
+    "pmid": "23107648"
+  },
+  "28295877": {
+    "authors": "Whitaker KJ, Vendetti MS, Wendelken C et al.",
+    "year": 2018,
+    "title": "Neuroscientific insights into the development of analogical reasoning.",
+    "journal": "Dev Sci",
+    "doi": "10.1111/desc.12531",
+    "pmid": "28295877"
+  },
+  "22432952": {
+    "authors": "Friston KJ.",
+    "year": 2011,
+    "title": "Functional and effective connectivity: a review.",
+    "journal": "Brain Connect",
+    "doi": "10.1089/brain.2011.0008",
+    "pmid": "22432952"
+  },
+  "27881854": {
+    "authors": "Lambon Ralph MA, Jefferies E, Patterson K et al.",
+    "year": 2017,
+    "title": "The neural and computational bases of semantic cognition.",
+    "journal": "Nat Rev Neurosci",
+    "doi": "10.1038/nrn.2016.150",
+    "pmid": "27881854"
+  },
+  "35297092": {
+    "authors": "Parsons JD, Davies J.",
+    "year": 2022,
+    "title": "The Neural Correlates of Analogy Component Processes.",
+    "journal": "Cogn Sci",
+    "doi": "10.1111/cogs.13116",
+    "pmid": "35297092"
+  },
+  "27012301": {
+    "authors": "Hobeika L, Diard-Detoeuf C, Garcin B, Levy R, Volle E.",
+    "year": 2016,
+    "title": "General and specialized brain correlates for analogical reasoning: A meta-analysis of functional imaging studies.",
+    "journal": "Hum Brain Mapp",
+    "doi": "10.1002/hbm.23149",
+    "pmid": "27012301"
+  },
+  "22366081": {
+    "authors": "Handwerker DA, Gonzalez-Castillo J, D'Esposito M, Bandettini PA.",
+    "year": 2012,
+    "title": "The continuing challenge of understanding and modeling hemodynamic variation in fMRI.",
+    "journal": "Neuroimage",
+    "doi": "10.1016/j.neuroimage.2012.02.015",
+    "pmid": "22366081"
+  },
+  "15238433": {
+    "authors": "Bunge SA, Wendelken C, Badre D, Wagner AD.",
+    "year": 2005,
+    "title": "Analogical reasoning and prefrontal cortex: evidence for separable retrieval and integration mechanisms.",
+    "journal": "Cereb Cortex",
+    "doi": "10.1093/cercor/bhh126",
+    "pmid": "15238433"
+  },
+  "15050587": {
+    "authors": "Handwerker DA, Ollinger JM, D'Esposito M.",
+    "year": 2004,
+    "title": "Variation of BOLD hemodynamic responses across subjects and brain regions and their effects on statistical analyses.",
+    "journal": "Neuroimage",
+    "doi": "10.1016/j.neuroimage.2003.11.029",
+    "pmid": "15050587"
+  }
+}

@@ -1,0 +1,341 @@
+html,
+body,
+#vr {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  background: #11100f;
+  user-select: none;
+}
+#space,
+#session,
+#setup {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#space {
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+}
+#space:active {
+  cursor: grabbing;
+}
+#setup {
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  padding: calc(var(--safeT) + 86px) 5vw calc(var(--safeB) + 32px) max(var(--safeL), 7vw);
+  background: linear-gradient(90deg, #11100ff0 0%, #11100fa1 35%, #11100f00 62%);
+}
+#setup header {
+  position: absolute;
+  top: calc(var(--safeT) + 25px);
+  left: max(5vw, var(--safeL));
+  right: max(5vw, var(--safeR));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 445 26px var(--serif);
+  letter-spacing: -0.04em;
+}
+#back {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  text-decoration: none;
+  font-size: 13px;
+}
+.welcome {
+  width: min(420px, 43vw);
+  margin-block: auto;
+}
+.eyebrow {
+  font-size: 11px;
+}
+.welcome h1 {
+  margin: 12px 0 20px;
+  font-size: clamp(35px, 4vw, 62px);
+  font-weight: 385;
+}
+.welcome p {
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+#pauseTime {
+  display: grid;
+  grid-template-columns: auto 1fr 50px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 24px 0;
+  font-size: 14px;
+}
+#pauseTime input {
+  width: 100%;
+}
+#duration {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.start {
+  display: flex;
+  gap: 12px;
+}
+.start button {
+  flex: 1;
+  height: 45px;
+  border-radius: 24px;
+  font-weight: 570;
+  border: 1px solid var(--edge);
+  font-size: 14px;
+}
+#enter {
+  color: #1c160e;
+  background: #d4b27c;
+}
+#enter:hover {
+  background: #ebcb96;
+}
+#status {
+  margin: 12px 0 18px;
+  color: #e1c795;
+  font-size: 13px;
+}
+.welcome .fine {
+  color: var(--quiet);
+  font-size: 12px;
+}
+.fine a {
+  margin-left: 8px;
+}
+#session {
+  display: flex;
+  pointer-events: none;
+}
+#session button {
+  pointer-events: auto;
+}
+.eye {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+#vr:not(.split) .eye + .eye {
+  display: none;
+}
+#vr.split .eye + .eye:before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #050403;
+}
+.eye button,
+#edge button {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  border-radius: 50%;
+  color: #e7d4b8c9;
+  background: #18151166;
+  top: max(6px, var(--safeT));
+  padding: 0;
+}
+.eye .recenter {
+  left: max(6px, var(--safeL));
+}
+.eye .exit {
+  right: max(6px, var(--safeR));
+}
+#vr.split #session.tracking :is(.eye, #edge) button:not(:focus-visible) {
+  opacity: 0.12;
+}
+#vr:not(.split) .reticle {
+  display: none;
+}
+#edge .icon {
+  top: auto;
+  bottom: max(7px, var(--safeB));
+  color: #dec399b0;
+}
+#split {
+  left: max(7px, var(--safeL));
+}
+#full {
+  right: max(7px, var(--safeR));
+}
+.reticle {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: none;
+}
+.reticle:before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: 12px;
+  top: 12px;
+  background: #fff7df;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px #211c18a6;
+}
+.reticle svg {
+  transform: rotate(-90deg);
+  stroke: #f9d086;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--dwell, 100);
+  opacity: var(--ring, 0);
+  filter: drop-shadow(0 1px 1px #19120e);
+}
+.toast {
+  position: absolute;
+  color: #f6e8ce;
+  text-align: center;
+  bottom: 25%;
+  left: 50%;
+  width: max-content;
+  max-width: 84%;
+  max-height: 25%;
+  overflow: hidden;
+  font-size: clamp(11px, 1.35vw, 15px);
+  font-weight: 480;
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: #151210db;
+  transform: translateX(-50%);
+}
+@media (orientation: portrait) {
+  #setup {
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 7vw max(var(--safeB), 5dvh);
+    background: linear-gradient(0deg, #11100ffa 0%, #11100fbd 43%, transparent 61%);
+  }
+  #setup header {
+    top: calc(var(--safeT) + 14px);
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+  .welcome {
+    width: min(100%, 460px);
+    margin: 42dvh 0 0;
+  }
+  .welcome h1 {
+    margin: 6px 0 12px;
+    font-size: 35px;
+  }
+  .welcome p {
+    font-size: 14px;
+  }
+  #pauseTime {
+    margin: 13px 0;
+  }
+  #status {
+    margin: 12px 0;
+  }
+  #split {
+    display: none;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #setup {
+    padding: calc(var(--safeT) + 45px) 0 calc(var(--safeB) + 7px) max(var(--safeL), 4vw);
+    align-items: flex-start;
+  }
+  #setup header {
+    top: calc(var(--safeT) + 8px);
+    left: max(4vw, var(--safeL));
+    right: max(4vw, var(--safeR));
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand img {
+    width: 27px;
+    height: 27px;
+  }
+  .welcome {
+    width: 46vw;
+    max-width: 430px;
+  }
+  .welcome h1 {
+    font-size: 30px;
+    margin: 3px 0 6px;
+  }
+  .welcome .eyebrow {
+    font-size: 9px;
+  }
+  .welcome p {
+    font-size: 12.5px;
+    line-height: 1.52;
+  }
+  #pauseTime {
+    margin: 7px 0;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .start button {
+    height: 39px;
+    font-size: 12.5px;
+  }
+  #status {
+    font-size: 11px;
+    margin: 7px 0 4px;
+  }
+  .welcome .fine {
+    font-size: 10.5px;
+  }
+  .eye button,
+  #edge .icon {
+    min-height: 34px;
+    width: 34px;
+    height: 34px;
+  }
+  .split .eye .recenter {
+    left: 5px;
+  }
+  .split .eye .exit {
+    right: 5px;
+  }
+}
+@media (max-height: 340px) and (orientation: landscape) {
+  .welcome .eyebrow {
+    display: none;
+  }
+  .welcome h1 {
+    font-size: 25px;
+  }
+  #pauseTime {
+    margin: 4px 0;
+  }
+  #setup {
+    padding-top: 39px;
+  }
+}

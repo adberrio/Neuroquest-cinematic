@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11100f">
+<title>Sources &amp; licensing · NeuroQuest</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="styles/theme.css">
+<style>
+body{max-width:740px;margin:0 auto;padding:48px 26px 95px;overflow-wrap:anywhere}
+header{display:flex;align-items:center;gap:14px;margin-bottom:48px}
+header span{font:500 24px var(--serif)}
+header a{margin-left:auto}
+h2{margin:42px 0 18px;font-size:25px}
+h3{margin:24px 0 12px}
+p,li{margin:13px 0;line-height:1.68}ul{padding-left:20px}
+</style>
+</head>
+<body>
+<header><img src="assets/mark.svg" alt="" width="40"><span>NeuroQuest</span><a href="index.html#anatomy">Watch</a></header>
+<main>
+<span class="eyebrow">The Architecture of Thought</span>
+<h1>Sources &amp; licensing</h1>
+<p>Alexander Berrio · Graduate Institute of Mind, Brain, and Consciousness, Taipei Medical University. This documentary uses a fictional participant, scripted picture analogies and population templates. Its geometry and signals are unsuitable for clinical use or quantitative inference about individuals.</p>
+<h2>Surface and sectional anatomy</h2>
+<p>Derived from FreeSurfer's fsaverage subject (aseg segmentation and pial surfaces). Fischl et al., Neuron 2002; Fischl et al., Human Brain Mapping 1999.</p>
+<p>The <a href="https://github.com/takuhironishimura/Brain_Model/tree/1e30bf3beba09a4672913991dab612b3090d0bf2">Brain_Model GLB by takuhironishimura</a> and the <a href="https://github.com/mne-tools/mne-data/releases/tag/fsaverage-1.1">MNE fsaverage distribution</a> supply the anatomy. NeuroQuest modifies and resamples these assets for display. Pial and white surfaces, T1 intensity, segmented nuclei and callosal labels share the same template. The 1 mm section volume uses a masked T1 and a tissue color key. The colors are illustrative.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/16530430/">Desikan–Killiany</a> parcels and <a href="https://pubmed.ncbi.nlm.nih.gov/20547229/">Destrieux</a> landmarks describe anatomy. The interactive labels use Desikan–Killiany parcels to approximate functional territories. See the individual entries for qualifications.</p>
+<p>All or portions of this licensed product (such portions are the "Software") have been obtained under license from The General Hospital Corporation and are subject to the following terms and conditions:</p>
+<p><a href="LICENSES/FS-LICENSE.txt">Complete FreeSurfer Software License Agreement, v1.0, February 2011</a>. Part B applies to the FreeSurfer derivatives. No endorsement is implied.</p>
+<h2>Tractography</h2>
+<p><a href="https://brain.labsolver.org/hcp_trk_atlas.html">HCP842</a>. Yeh FC, Panesar S, Fernandes D, Meola A, Yoshino M, Fernandez-Miranda JC, Vettel JM, Verstynen T. <a href="https://pubmed.ncbi.nlm.nih.gov/29758339/">Population-averaged atlas of the macroscale human structural connectome and its network topology.</a> NeuroImage 178 (2018), 57–68.</p>
+<p>Three tract families (SLF, IFOF and ILF) from the <a href="https://docs.dipy.org/stable/examples_built/segmentation/bundle_extraction.html">DIPY 80-bundle distribution</a> were sampled, resampled along arc length, transformed from MNI152 to fsaverage by an approximate atlas affine and quantized. The derived streamlines, bundle renderings and opening pathway image are attributed to this source under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The <a href="LICENSES/HCP-TERMS.md">WU-Minn open access data use terms</a> also apply to derived HCP data.</p>
+<p>Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/23684880/">Van Essen et al. (2013), The WU-Minn Human Connectome Project.</a> For reconstruction limits, see <a href="https://pubmed.ncbi.nlm.nih.gov/29116093/">Maier-Hein et al. (2017)</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/29770530/">Wu et al. (2018)</a>.</p>
+<p>The gold impulses are educational animation. Timing and direction are illustrative. No individual recording, functional connectivity measurement or causal inference is displayed.</p>
+<h2>Analogical reasoning and simulation</h2>
+<p>The scripted demonstrations adapt the structure of the picture completion task in <a href="https://doi.org/10.1111/desc.12531">Whitaker et al. (2018)</a>. The original <a href="https://github.com/adberrio/Neuroquest/tree/bc5c59ddf8103a89796aaf6da9768cc9affc1829">NeuroQuest object illustrations</a> retain their original rights. The trials use illustrative choices and timings.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/15238433/">Bunge et al. (2005)</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/27012301/">Hobeika et al. (2016)</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/35297092/">The Neural Correlates of Analogy Component Processes</a> inform the discussion of retrieval, comparison and choice. The timing of the animations is an editorial decision. See <a href="https://pubmed.ncbi.nlm.nih.gov/22366081/">Handwerker et al. (2012)</a> for variation in the hemodynamic response. Region and pathway panels cite supporting literature.</p>
+<p>The fictional participant was rendered in 25 poses in Blender. Portions of the <a href="https://github.com/makehumancommunity/makehuman/blob/3c701a8e52f09e69922e8b598d23be2d7dfc49e3/makehuman/data/3dobjs/base.obj">MakeHuman base mesh</a> were used for the face and hand. The asset header identifies a <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> dedication by Data Collection AB, Joel Palmius and Jonas Hauquier in 2020. No study participant was depicted.</p>
+<h2>Empirical evidence</h2>
+<p>The unmodified <a href="assets/research/mango_fwe.webp">Mango figure</a> comes from Alexander Berrio’s NeuroQuest project. Retained for documentation of the <a href="https://github.com/adberrio/analogical-reasoning-fmri-replication">partial group-level replication</a> of <a href="https://doi.org/10.1111/desc.12531">Whitaker et al. (2018)</a>. Rights remain with the original owner. No empirical activation has been painted onto these surfaces. <a href="index.html#study">Read the study findings</a>.</p>
+<h2>Opening &amp; software</h2>
+<ul>
+<li>Original winter tree rendered in Blender for NeuroQuest. The opening is a visual metaphor about finding relationships.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Iris_of_the_Human_Eye.jpg">Iris of the Human Eye</a>, Mcorrens (2009). Original JPEG, displayed with a crop, vignette and warm tint under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. The same terms apply to this presentation of the photograph.</li>
+<li><a href="https://threejs.org/">Three.js</a>, r164.1, <a href="LICENSES/THREE-LICENSE.txt">MIT</a>. <a href="https://github.com/zeux/meshoptimizer">meshoptimizer</a>, 0.23.0, <a href="LICENSES/meshoptimizer.md">MIT</a>.</li>
+<li>Inter and Source Serif 4 supplied via Fontsource under the SIL Open Font License 1.1. <a href="LICENSES/inter.txt">Inter notice</a> · <a href="LICENSES/source-serif-4.txt">Source Serif notice</a>.</li>
+</ul>
+<a href="index.html#anatomy">Return to NeuroQuest</a>
+</main></body></html>

@@ -1,0 +1,49 @@
+{
+  "all": {
+    "name": "All three pathways",
+    "route": "Structural context for the picture analogies.",
+    "function": "Compare occipitotemporal, fronto-occipital and frontoparietal pathways sampled from HCP842 diffusion tractography.",
+    "reasoning": "Recognizing the pictures, retrieving their meanings and comparing pairs draw on distributed systems. Amber pulses illustrate possible communication across them.",
+    "limits": "The simulated pulses do not establish which routes the participant used. The replication did not measure connectivity or identify any of these three tracts.",
+    "refs": [
+      "35169827",
+      "32762521",
+      "23684880"
+    ]
+  },
+  "ILF": {
+    "name": "Inferior longitudinal fasciculus",
+    "route": "A ventral occipitotemporal association tract.",
+    "function": "Extends along the length of the lower temporal lobe toward posterior visual areas.",
+    "reasoning": "Visual object information can supply the features compared in a picture-based reasoning task.",
+    "limits": "The anatomical role of this pathway is broader than one type of stimulus. Neighboring ventral pathways are difficult to separate with diffusion imaging.",
+    "refs": [
+      "35169827",
+      "28255843"
+    ]
+  },
+  "IFOF": {
+    "name": "Inferior fronto-occipital fasciculus",
+    "route": "A long ventral pathway between posterior and frontal territories.",
+    "function": "Courses through deep temporo-occipital white matter toward the frontal lobe.",
+    "reasoning": "Ventral association systems are studied in visual and semantic processing, which supply information for analogies.",
+    "limits": "Exact endpoints and functional assignments remain debated. This bundle cannot be inferred from a white-matter fMRI peak.",
+    "refs": [
+      "35169827",
+      "23107648",
+      "27881854"
+    ]
+  },
+  "SLF": {
+    "name": "Superior longitudinal fasciculus",
+    "route": "Long association fibers running between frontal and parietal territories.",
+    "function": "Runs above the insula with several proposed branches linking different parts of lateral frontal and posterior cortex.",
+    "reasoning": "Frontoparietal interactions can support the maintenance and comparison of relationships.",
+    "limits": "Definitions of the superior longitudinal system vary. These example fibers cannot locate a functional connection or an fMRI peak.",
+    "refs": [
+      "33881634",
+      "35169827",
+      "32762521"
+    ]
+  }
+}

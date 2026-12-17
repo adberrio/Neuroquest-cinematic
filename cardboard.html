@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11100f">
+  <meta name="color-scheme" content="dark">
+  <title>NeuroQuest — Phone VR</title>
+  <meta name="description" content="Watch a virtual participant solve analogies in phone VR. Explore the brain and two educational simulations with gaze or touch.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles/theme.css">
+  <link rel="stylesheet" href="styles/vr.css">
+</head>
+<body>
+  <main id="vr">
+    <canvas id="space" tabindex="-1" aria-describedby="description study-help" aria-label="NeuroQuest 3D brain. Aim at a region or control and hold your gaze. The participant selects all answers automatically."></canvas>
+    <section id="setup">
+      <header>
+        <div class="brand"><img width="37" height="37" alt="" src="assets/mark.svg">NeuroQuest</div>
+        <a id="back" href="index.html#anatomy"><i data-icon="left" data-size="16"></i>Back to web</a>
+      </header>
+      <div class="welcome">
+        <div class="eyebrow">Phone VR · Cardboard</div>
+        <h1>Analogical reasoning</h1>
+        <p>The mint circle marks the right precuneus. The diamond marks right cerebral white matter. Both are anatomical guides. Gold signals and rose BOLD are simulated. Turn sideways, allow motion and hold your gaze to select.</p>
+        <div id="pauseTime">
+          <label for="dwell">Gaze dwell</label>
+          <input id="dwell" type="range" min="0.8" max="3" step="0.2" value="1.8">
+          <output for="dwell" id="duration">1.8 s</output>
+        </div>
+        <div class="start">
+          <button id="enter" disabled><i data-icon="vr" data-size="22"></i>Start VR</button>
+          <button id="touch" disabled>Use touch</button>
+        </div>
+        <p id="status" role="status">Loading MRI anatomy…</p>
+        <p class="fine">Stay seated. Stop if uncomfortable. <a href="credits.html" target="_blank" rel="noopener">Sources</a></p>
+      </div>
+    </section>
+    <section id="session" aria-label="Phone viewer controls" hidden>
+      <div class="eye">
+        <button class="exit" aria-label="Exit VR" data-action="exit"><i data-icon="x" data-size="18"></i></button>
+        <button class="recenter" aria-label="Recenter" data-action="recenter"><i data-icon="focus" data-size="18"></i></button>
+        <div class="reticle" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="10" pathLength="100" /></svg></div>
+        <span class="toast" hidden></span>
+      </div>
+      <div id="edge">
+        <button id="split" class="icon" aria-label="Toggle split screen" title="Toggle split screen"><i data-icon="vr"></i></button>
+        <button id="full" class="icon" aria-label="Toggle full screen" title="Toggle full screen"><i data-icon="fullscreen" data-size="18"></i></button>
+      </div>
+    </section>
+    <p class="sr" id="description"></p>
+    <p class="sr" id="study-help">Study ROIs highlights the right precuneus and right cerebral white matter as anatomical guides. Use N to switch to Full Network and back. Signals and BOLD are simulations. The study regions have no simulated time courses.</p>
+    <div id="spoken" class="sr" aria-live="polite"></div>
+  </main>
+  <section id="fallback" hidden role="alert">
+    <img src="assets/anatomy/reference.webp" loading="lazy" alt="Static left lateral view of the FreeSurfer fsaverage brain">
+    <div><span class="eyebrow">Static anatomical reference · fsaverage</span>
+    <h1>NeuroQuest</h1><p>Phone VR is unavailable.</p>
+    <button>Retry 3D</button> <a href="index.html#anatomy">Back to web</a></div>
+  </section>
+  <noscript>Enable JavaScript for VR. <a href="assets/anatomy/reference.webp">View the static anatomical reference</a></noscript>
+  <script type="module" src="src/core/boot.js"></script>
+</body>
+</html>

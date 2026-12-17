@@ -1,0 +1,47 @@
+{
+  "replication": {
+    "author": "Alexander Berrio",
+    "title": "Neural Activity During Analogical Reasoning",
+    "kind": "Partial group-level replication",
+    "original": "28295877",
+    "repo": "https://github.com/adberrio/analogical-reasoning-fmri-replication",
+    "participants": 30,
+    "contrast": "Analogy > Semantic",
+    "method": "SPM25 second-level one-sample t-test of 30 COPE4 maps. Whole-brain voxel-level FWE p < .05, k = 0.",
+    "atlas": "Neuromorphometrics",
+    "space": "MNI",
+    "df": 29,
+    "peaks": [
+      {
+        "region": "precuneus",
+        "name": "Right precuneus",
+        "mni": [
+          2,
+          -66,
+          50
+        ],
+        "t": 7.47,
+        "pFWE": ".003",
+        "extent": 5
+      },
+      {
+        "region": "white",
+        "name": "Right cerebral white matter",
+        "mni": [
+          38,
+          -66,
+          36
+        ],
+        "t": 6.86,
+        "pFWE": ".017",
+        "extent": 1
+      }
+    ],
+    "image": "assets/research/mango_fwe.webp",
+    "limits": [
+      "The precuneus peak lies close to the midline. The white-matter label identifies neither a tract nor its function.",
+      "The highlighted atlas regions are much larger than the two clusters. No statistical map is registered to this model.",
+      "The smaller sample and voxel-level inference differ from the original study. This analysis reused first-level contrasts and did not repeat the developmental analyses. Visual complexity could also contribute."
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "SLF": {
+    "offset": 0,
+    "count": 660,
+    "samples": 48,
+    "inBrain": 0.995
+  },
+  "IFOF": {
+    "offset": 190080,
+    "count": 660,
+    "samples": 48,
+    "inBrain": 0.9945
+  },
+  "ILF": {
+    "offset": 380160,
+    "count": 660,
+    "samples": 48,
+    "inBrain": 0.9838
+  }
+}

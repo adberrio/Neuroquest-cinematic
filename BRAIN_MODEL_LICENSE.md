@@ -1,0 +1,82 @@
+# NeuroQuest 2.0 asset credits and terms
+
+The materials are distributed together for teaching and research. The terms differ by asset. Keep this document, [the in-app credits](credits.html) and [all license notices](LICENSES/) with copies of the site. See [the preparation and registration notes](https://github.com/adberrio/Neuroquest/blob/neuroquest-v2/docs/data.md) for the inputs, checksums, coordinate conventions and validation.
+
+## FreeSurfer anatomy
+
+Derived from FreeSurfer's fsaverage subject (aseg segmentation and pial surfaces). Fischl et al., Neuron 2002; Fischl et al., Human Brain Mapping 1999.
+
+- Original 25-mesh reference GLB assembled by takuhironishimura, [Brain_Model, pinned revision](https://github.com/takuhironishimura/Brain_Model/tree/1e30bf3beba09a4672913991dab612b3090d0bf2).
+- Original reference volumes, surfaces and annotations from [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/) via the [MNE fsaverage 1.1 distribution](https://github.com/mne-tools/mne-data/releases/tag/fsaverage-1.1).
+- Fischl B, Sereno MI, Tootell RBH, Dale AM. High-resolution intersubject averaging and a coordinate system for the cortical surface. Human Brain Mapping 8 (1999), 272–284.
+- [Fischl B et al. (2002)](https://pubmed.ncbi.nlm.nih.gov/11832223/). Whole brain segmentation: automated labeling of neuroanatomical structures in the human brain. Neuron 33, 341–355.
+- [Desikan et al. (2006)](https://pubmed.ncbi.nlm.nih.gov/16530430/) and [Destrieux et al. (2010)](https://pubmed.ncbi.nlm.nih.gov/20547229/) describe the anatomical parcellations.
+
+**NeuroQuest modifications.** The files in `assets/anatomy/` and `assets/sections/` are derivatives. These include reoriented, simplified, quantized and compressed meshes, new normals and display shading, two sets of surface annotations, cerebellar and callosal isosurfaces, a cropped masked T1 with recoded segmentation labels, and a rendered still. Anatomical colors, highlights and lighting are presentation choices. The anatomy is an average template for education. Clinical use, surgical planning and individual localization are outside its scope. No endorsement by MGH or any creator is implied.
+
+The [FreeSurfer Software License Agreement](https://surfer.nmr.mgh.harvard.edu/fswiki/FreeSurferSoftwareLicense), version 1.0, February 2011, governs these derivatives. Part B permits modification and redistribution under its terms. The complete prefaced agreement accompanies the assets at [LICENSES/FS-LICENSE.txt](LICENSES/FS-LICENSE.txt) and appears below.
+
+## HCP842 structural connectivity
+
+[HCP842 atlas](https://brain.labsolver.org/hcp_trk_atlas.html) by Yeh FC, Panesar S, Fernandes D, Meola A, Yoshino M, Fernandez-Miranda JC, Vettel JM and Verstynen T. [Population-averaged atlas of the macroscale human structural connectome and its network topology](https://pubmed.ncbi.nlm.nih.gov/29758339/). NeuroImage 178 (2018), 57–68. [DIPY 80-bundle distribution](https://docs.dipy.org/stable/examples_built/segmentation/bundle_extraction.html).
+
+`assets/pathways/` contains modified data. Three tract families were selected, subsampled, resampled along existing streamlines, approximately transformed between templates and compressed. `assets/opening/pathways.webp` shows sampled SLF, IFOF and ILF streamlines. Tract data and modified visual representations of the atlas, including the tractography in screenshots, retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Preserve credit, identify modifications, link the license and share adaptations on the same terms.
+
+The [WU-Minn HCP Open Access Data Use Terms](LICENSES/HCP-TERMS.md) also apply to derived HCP data and accompany this distribution. See [Van Essen et al. (2013)](https://pubmed.ncbi.nlm.nih.gov/23684880/).
+
+Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
+
+## Research, opening and dependencies
+
+| Material | Source and terms |
+| --- | --- |
+| `assets/analogies/participant.webp` | An original, fictional adult participant rendered with Blender. [Scene and poses](https://github.com/adberrio/Neuroquest/blob/neuroquest-v2/tools/participant.py). The head and hand use components of the [MakeHuman base mesh](https://github.com/makehumancommunity/makehuman/blob/3c701a8e52f09e69922e8b598d23be2d7dfc49e3/makehuman/data/3dobjs/base.obj), expressly dedicated to [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) in its source header by Data Collection AB, Joel Palmius and Jonas Hauquier (2020). |
+| Other `assets/analogies/*.webp` | The 25 original object illustrations come from the [original NeuroQuest revision](https://github.com/adberrio/Neuroquest/tree/bc5c59ddf8103a89796aaf6da9768cc9affc1829). Original rights retained. |
+| `assets/research/mango_fwe.webp` | Original Alexander Berrio project figure preserved byte for byte. [Analysis repository](https://github.com/adberrio/analogical-reasoning-fmri-replication). Original rights retained. |
+| `assets/opening/iris.jpg` | [Iris of the Human Eye](https://commons.wikimedia.org/wiki/File:Iris_of_the_Human_Eye.jpg), Mcorrens, 2009. Original JPEG under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The cropped, vignetted and tinted presentation of the photo retains those terms. |
+| `assets/opening/branches.webp` | Original tree scene for this project. [Blender source](https://github.com/adberrio/Neuroquest/blob/neuroquest-v2/tools/branches.py). |
+| `assets/mark.svg` and interface icons | Original NeuroQuest line drawings. |
+| `vendor/three.module.js` | Three.js r164.1, [MIT notice](LICENSES/THREE-LICENSE.txt). |
+| `vendor/meshopt_decoder.module.js` | meshoptimizer 0.23.0, [MIT notice](LICENSES/meshoptimizer.md). |
+| `assets/fonts/` | Inter and Source Serif 4 variable Latin fonts via Fontsource 5.3.2. SIL Open Font License 1.1. [Inter](LICENSES/inter.txt) and [Source Serif 4](LICENSES/source-serif-4.txt). |
+
+The third-party licenses above cover their respective materials. This document does not grant additional rights to the original research or to application code.
+
+## FreeSurfer Software License Agreement
+
+
+All or portions of this licensed product (such portions are the "Software") have been obtained under license from The General Hospital Corporation and are subject to the following terms and conditions:
+
+Version 1.0, February 2011
+
+This Agreement covers contributions to and downloads from the FreeSurfer project ("FreeSurfer") maintained by The General Hospital Corporation, Boston MA, USA ("MGH"). Part A of this Agreement applies to contributions of software and/or data to FreeSurfer (including making revisions of or additions to code and/or data already in FreeSurfer). Part B of this Agreement applies to downloads of software and/or data from FreeSurfer. Part C of this Agreement applies to all transactions with FreeSurfer. If you distribute Software (as defined below) downloaded from FreeSurfer, all of the paragraphs of Part B of this Agreement must be included with and apply to such Software.
+
+Your contribution of software and/or data to FreeSurfer (including prior to the date of the first publication of this Agreement, each a "Contribution") and/or downloading, copying, modifying, displaying, distributing or use of any software and/or data from FreeSurfer (collectively, the "Software") constitutes acceptance of all of the terms and conditions of this Agreement. If you do not agree to such terms and conditions, you have no right to contribute your Contribution, or to download, copy, modify, display, distribute or use the Software.
+
+PART A. CONTRIBUTION AGREEMENT
+
+License to MGH with Right to Sublicense ("Contribution Agreement")
+
+1. As used in this Contribution Agreement, "you" means the individual contributing the Contribution to FreeSurfer and the institution or entity which employs or is otherwise affiliated with such individual in connection with such Contribution.
+2. This Contribution Agreement applies to all Contributions made to FreeSurfer, including without limitation Contributions made prior to the date of first publication of this Agreement. If at any time you make a Contribution to FreeSurfer, you represent that (i) you are legally authorized and entitled to make such Contribution and to grant all licenses granted in this Contribution Agreement with respect to such Contribution; (ii) if your Contribution includes any patient data, all such data is de-identified in accordance with U.S. confidentiality and security laws and requirements, including but not limited to the Health Insurance Portability and Accountability Act (HIPAA) and its regulations, and your disclosure of such data for the purposes contemplated by this Agreement is properly authorized and in compliance with all applicable laws and regulations; and (iii) you have preserved in the Contribution all applicable attributions, copyright notices and licenses for any third party software or data included in the Contribution.
+3. Except for the licenses granted in this Agreement, you reserve all right, title and interest in your Contribution.
+4. You hereby grant to MGH, with the right to sublicense, a perpetual, worldwide, non-exclusive, no charge, royalty-free, irrevocable license to use, reproduce, make derivative works of, display and distribute the Contribution. If your Contribution is protected by patent, you hereby grant to MGH, with the right to sublicense, a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable license under your interest in patent rights covering the Contribution, to make, have made, use, sell and otherwise transfer your Contribution, alone or in combination with any other code.
+5. You acknowledge and agree that MGH may incorporate your Contribution into FreeSurfer and may make FreeSurfer available to members of the public on an open source basis under terms substantially in accordance with the Software License set forth in Part B of this Agreement. You further acknowledge and agree that MGH shall have no liability arising in connection with claims resulting from your breach of any of the terms of this Agreement.
+6. YOU WARRANT THAT TO THE BEST OF YOUR KNOWLEDGE YOUR CONTRIBUTION DOES NOT CONTAIN ANY CODE THAT REQURES OR PRESCRIBES AN "OPEN SOURCE LICENSE" FOR DERIVATIVE WORKS (by way of non-limiting example, the GNU General Public License or other so-called "reciprocal" license that requires any derived work to be licensed under the GNU General Public License or other "open source license").
+
+PART B. DOWNLOADING AGREEMENT
+
+License from MGH with Right to Sublicense ("Software License")
+
+1. As used in this Software License, "you" means the individual downloading and/or using, reproducing, modifying, displaying and/or distributing the Software and the institution or entity which employs or is otherwise affiliated with such individual in connection therewith. The General Hospital Corporation, Boston MA, USA ("MGH") hereby grants you, with right to sublicense, with respect to MGH's rights in the software, and data, if any, which is the subject of this Software License (collectively, the "Software"), a royalty-free, non-exclusive license to use, reproduce, make derivative works of, display and distribute the Software, provided that: (a) you accept and adhere to all of the terms and conditions of this Software License; (b) in connection with any copy of or sublicense of all or any portion of the Software, all of the terms and conditions in this Software License shall appear in and shall apply to such copy and such sublicense, including without limitation all source and executable forms and on any user documentation, prefaced with the following words: "All or portions of this licensed product (such portions are the "Software") have been obtained under license from The General Hospital Corporation and are subject to the following terms and conditions:" (c) you preserve and maintain all applicable attributions, copyright notices and licenses included in or applicable to the Software; (d) modified versions of the Software must be clearly identified and marked as such, and must not be misrepresented as being the original Software; and (e) you consider making, but are under no obligation to make, the source code of any of your modifications to the Software freely available to others on an open source basis.
+2. The license granted in this Software License includes without limitation the right to (i) incorporate the Software into proprietary programs (subject to any restrictions applicable to such programs), (ii) add your own copyright statement to your modifications of the Software, and (iii) provide additional or different license terms and conditions in your sublicenses of modifications of the Software; provided that in each case your use, reproduction or distribution of such modifications otherwise complies with the conditions stated in this Software License.
+3. This Software License does not grant any rights with respect to third party software, except those rights that MGH has been authorized by a third party to grant to you, and accordingly you are solely responsible for (i) obtaining any permissions from third parties that you need to use, reproduce, make derivative works of, display and distribute the Software, and (ii) informing your sublicensees, including without limitation your end-users, of their obligations to secure any such required permissions.
+4. The Software has been designed for research purposes only and has not been reviewed or approved by the Food and Drug Administration or by any other agency. YOU ACKNOWLEDGE AND AGREE THAT CLINICAL APPLICATIONS ARE NEITHER RECOMMENDED NOR ADVISED. Any commercialization of the Software is at the sole risk of the party or parties engaged in such commercialization. You further agree to use, reproduce, make derivative works of, display and distribute the Software in compliance with all applicable governmental laws, regulations and orders, including without limitation those relating to export and import control.
+5. The Software is provided "AS IS" and neither MGH nor any contributor to the software (each a "Contributor") shall have any obligation to provide maintenance, support, updates, enhancements or modifications thereto. MGH AND ALL CONTRIBUTORS SPECIFICALLY DISCLAIM ALL EXPRESS AND IMPLIED WARRANTIES OF ANY KIND INCLUDING, BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL MGH OR ANY CONTRIBUTOR BE LIABLE TO ANY PARTY FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY ARISING IN ANY WAY RELATED TO THE SOFTWARE, EVEN IF MGH OR ANY CONTRIBUTOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE MAXIMUM EXTENT NOT PROHIBITED BY LAW OR REGULATION, YOU FURTHER ASSUME ALL LIABILITY FOR YOUR USE, REPRODUCTION, MAKING OF DERIVATIVE WORKS, DISPLAY, LICENSE OR DISTRIBUTION OF THE SOFTWARE AND AGREE TO INDEMNIFY AND HOLD HARMLESS MGH AND ALL CONTRIBUTORS FROM AND AGAINST ANY AND ALL CLAIMS, SUITS, ACTIONS, DEMANDS AND JUDGMENTS ARISING THEREFROM.
+6. None of the names, logos or trademarks of MGH or any of MGH's affiliates or any of the Contributors, or any funding agency, may be used to endorse or promote products produced in whole or in part by operation of the Software or derived from or based on the Software without specific prior written permission from the applicable party.
+7. Any use, reproduction or distribution of the Software which is not in accordance with this Software License shall automatically revoke all rights granted to you under this Software License and render Paragraphs 1 and 2 of this Software License null and void.
+8. This Software License does not grant any rights in or to any intellectual property owned by MGH or any Contributor except those rights expressly granted hereunder.
+
+PART C. MISCELLANEOUS
+
+This Agreement shall be governed by and construed in accordance with the laws of The Commonwealth of Massachusetts without regard to principles of conflicts of law. This Agreement shall supercede and replace any license terms that you may have agreed to previously with respect to FreeSurfer.

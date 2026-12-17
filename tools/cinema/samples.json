@@ -1,0 +1,102 @@
+{
+  "repo": "sgossner/VSCO-2-CE",
+  "rev": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "samples": [
+    [
+      "Keys/Upright Nr1/UR1_C1_pp_RR1.wav",
+      "cb70a3d508163e4035600cfe287e191960be76db"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+      "aad159499f633ad8f5b5f1679ffd00e8c9077085"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+      "b9b046afcfb96255f219242cf1eaaa96c6c18435"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+      "a5a8d82859df78cfd1c4ffdedd1b9b8ac209d6d4"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+      "b18f8dd3cfc2115befe960866a646d80c5c078ee"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_G1_pp_RR1.wav",
+      "24e7b92825f7fd78f74a6b1e62b303681d77078b"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+      "06820c56e752e1e6a5f7dbe0da3bc87c9ff461a5"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+      "33c8b7e4ecd74b38ce5d31b4ce610a01ff6dde9f"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+      "d4f2fb2465ddb686035519575bdd29e684ae40f6"
+    ],
+    [
+      "Keys/Upright Nr1/UR1_G5_pp_RR1.wav",
+      "d11b161a1d509ecb76953ceac32b246855268148"
+    ],
+    [
+      "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+      "76df6b474aff133b2ac9d96bf2466cb6fd865c72"
+    ],
+    [
+      "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+      "d6a4a2d1a688c6ccb4e1e1a56b878c9c93df468b"
+    ],
+    [
+      "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+      "ff87d1ae488d87189f33a0d18550d3bcde012f3d"
+    ],
+    [
+      "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+      "73ccb5dc2cc2a07926a1c41aa3c5621b19f420bf"
+    ],
+    [
+      "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+      "8076f809d4f6a8057f3835e12d22751a25e39252"
+    ],
+    [
+      "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+      "78f52c49ddc8a357657d92b05cd89f15beb6c717"
+    ],
+    [
+      "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+      "42a2731d11a4749c3026f0618e21a8c9370c2024"
+    ],
+    [
+      "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav",
+      "a57d0e5e328257ef14a3dd09b1debea045671527"
+    ],
+    [
+      "Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav",
+      "86e2428bca77c49d795e5e3d5be7dd9b022fce65"
+    ],
+    [
+      "Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav",
+      "a88aa6006bbc4ad1b25e4f08eb2d8ac974a7097f"
+    ],
+    [
+      "Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav",
+      "9a3a65b93d871964a666d6a86deec4d29425d828"
+    ],
+    [
+      "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v1_1.wav",
+      "c97e8f4eeffe3fd94afeb8a3d32099105ab270d2"
+    ],
+    [
+      "Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav",
+      "f9e0fa27802046cf9ed1e6b5625b6a815b3c09e8"
+    ],
+    [
+      "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav",
+      "7c6dbafbe1f5de539b5861515f1bf39987e354cb"
+    ]
+  ]
+}

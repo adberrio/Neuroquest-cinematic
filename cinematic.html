@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#080c0e" />
+    <meta
+      name="description"
+      content="A two-minute immersive journey into the neuroscience of reasoning."
+    />
+    <title>The Power of Analogy · NeuroQuest</title>
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="preload" href="./assets/cinema/cover.webp" as="image" />
+    <link
+      rel="preload"
+      href="./assets/fonts/source-serif-4-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles/theme.css" />
+    <link rel="stylesheet" href="./styles/cinematic.css" />
+  </head>
+  <body>
+    <main id="home">
+      <div class="cover" aria-hidden="true">
+        <canvas id="arbor"></canvas>
+        <img src="./assets/cinema/cover.webp" alt="" fetchpriority="high" />
+      </div>
+      <div class="bill">
+        <div class="imprint">
+          <img src="./assets/mark.svg" width="42" height="42" alt="" />NEUROQUEST
+        </div>
+        <h1>The Power <em>of Analogy</em></h1>
+        <p>A two-minute immersive journey into the neuroscience of reasoning.</p>
+        <div class="launch">
+          <button type="button" id="begin">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4.4 5h15.2a2.5 2.5 0 0 1 2.45 2.08l.85 8.12A3.25 3.25 0 0 1 19.7 19h-3.4a2.5 2.5 0 0 1-2.1-1.1l-1.1-1.6a1.33 1.33 0 0 0-2.2 0l-1.1 1.6A2.5 2.5 0 0 1 7.7 19H4.3a3.25 3.25 0 0 1-3.2-3.8l.85-8.12A2.5 2.5 0 0 1 4.4 5Z"
+              />
+              <circle cx="7" cy="11.5" r="2.35" />
+              <circle cx="17" cy="11.5" r="2.35" />
+            </svg>
+            Begin VR experience
+          </button>
+          <button type="button" id="preview">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="3.5" width="20" height="14.4" rx="2" />
+              <path d="M8 21h8m-4-3v3" />
+              <path d="m10 7.4 5 3.3-5 3.3z" fill="currentColor" stroke="none" />
+            </svg>
+            Desktop preview
+          </button>
+        </div>
+        <div class="options" role="group" aria-label="Playback preferences">
+          <button type="button" id="voice" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10v4m4-8v12m4-15v18m4-13v8m4-6v4" />
+            </svg>
+            Narration<span></span>
+          </button>
+          <button type="button" id="score" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 18V5.9L20 3.5v11.9M8.5 9.5 20 7" />
+              <ellipse cx="5.5" cy="18.2" rx="3" ry="2.4" />
+              <ellipse cx="17" cy="15.5" rx="3" ry="2.4" />
+            </svg>
+            Music<span></span>
+          </button>
+          <button type="button" id="subtitles" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="3" />
+              <path d="M5.5 11.4h2m3 0h8M5.5 15h8m3 0h2" />
+            </svg>
+            Subtitles<span></span>
+          </button>
+        </div>
+        <p id="problem" role="alert" hidden></p>
+        <noscript>Enable JavaScript and WebGL to play this film.</noscript>
+      </div>
+    </main>
+
+    <section id="theater" hidden aria-label="The Power of Analogy">
+      <canvas
+        id="view"
+        tabindex="0"
+        aria-label="Panoramic film. Drag or use arrow keys to look around. Space pauses. C recenters. R restarts. Escape exits."
+      ></canvas>
+      <div id="eyes">
+        <div class="eye">
+          <div class="interlude">
+            <div class="count"></div>
+            <div class="notice"></div>
+          </div>
+          <p class="disclaimer"></p>
+          <div class="finale"><strong>NEUROQUEST</strong><em>The Power of Analogy</em></div>
+          <p class="subtitle"></p>
+          <div class="reticle"></div>
+          <div class="hint"></div>
+          <div class="desk">
+            <nav aria-label="Film controls">
+              <button type="button" data-action="pause" aria-label="Pause" title="Pause">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14m8-14v14" stroke-width="3" />
+                </svg>
+              </button>
+              <button type="button" data-action="center" aria-label="Recenter" title="Recenter">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="7.5" />
+                  <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+                  <circle cx="12" cy="12" r="1" />
+                </svg>
+              </button>
+              <button type="button" data-action="restart" aria-label="Restart" title="Restart">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 5v6h6M3.8 10a8.5 8.5 0 1 1 .8 6" />
+                </svg>
+              </button>
+              <button type="button" data-action="exit" aria-label="Exit" title="Exit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5" /></svg>
+              </button>
+            </nav>
+          </div>
+          <button type="button" class="cancel" data-action="exit" aria-label="Exit" title="Exit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="turn" hidden>
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="2" y="11" width="32" height="16" rx="3" />
+          <path d="M29 16v6M8 6Q17 0 26 6M25 2l1 4-4 1" />
+        </svg>
+        <p>Turn your phone to landscape</p>
+        <button type="button" data-action="exit">Exit</button>
+      </div>
+      <p id="line" role="status" aria-live="polite"></p>
+    </section>
+    <script type="module" src="./src/cinema/main.js"></script>
+  </body>
+</html>
